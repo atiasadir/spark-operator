@@ -164,6 +164,85 @@ type SparkApplicationSpec struct {
 	// field has no effect when the operator-level gate is off.
 	// +optional
 	DriverPodDisruptionBudget *bool `json:"driverPodDisruptionBudget,omitempty"`
+	// Sizing contains an optional external recommendation for driver and executor resources.
+	// Recommend mode reports translated Spark resources in status and does not change the
+	// resources used to submit the application.
+	// +optional
+	Sizing *SparkApplicationSizingSpec `json:"sizing,omitempty"`
+}
+
+// SparkApplicationSizingMode defines how sizing recommendations are handled.
+type SparkApplicationSizingMode string
+
+const (
+	// SparkApplicationSizingModeRecommend reports translated settings in status only.
+	SparkApplicationSizingModeRecommend SparkApplicationSizingMode = "Recommend"
+)
+
+// SparkApplicationSizingSpec contains a sizing recommendation supplied by an external recommender.
+type SparkApplicationSizingSpec struct {
+	// Mode controls whether sizing recommendations are applied.
+	// +kubebuilder:validation:Enum=Recommend
+	Mode SparkApplicationSizingMode `json:"mode"`
+	// Signature identifies the logical application across runs.
+	// +optional
+	Signature string `json:"signature,omitempty"`
+	// Recommendation contains the target pod resources from an external recommender.
+	// +optional
+	Recommendation *SparkApplicationSizingRecommendation `json:"recommendation,omitempty"`
+}
+
+// SparkApplicationSizingRecommendation contains target pod resources for each Spark role.
+type SparkApplicationSizingRecommendation struct {
+	// Driver contains the driver pod recommendation.
+	// +optional
+	Driver *SparkPodSizingRecommendation `json:"driver,omitempty"`
+	// Executor contains the executor pod recommendation.
+	// +optional
+	Executor *SparkPodSizingRecommendation `json:"executor,omitempty"`
+}
+
+// SparkPodSizingRecommendation contains the recommended total pod memory and CPU request.
+type SparkPodSizingRecommendation struct {
+	// PodMemory is the target total pod memory, including Spark memory overhead.
+	// +optional
+	PodMemory string `json:"podMemory,omitempty"`
+	// CoreRequest is the target Kubernetes CPU request.
+	// +optional
+	CoreRequest *string `json:"coreRequest,omitempty"`
+}
+
+// SparkApplicationSizingStatus reports translated Spark settings without applying them.
+type SparkApplicationSizingStatus struct {
+	// Mode is the sizing mode used to produce this status.
+	Mode SparkApplicationSizingMode `json:"mode"`
+	// Signature identifies the logical application across runs.
+	Signature string `json:"signature,omitempty"`
+	// Recommended contains the translated Spark resources for each role.
+	Recommended *SparkApplicationSizingResources `json:"recommended,omitempty"`
+}
+
+// SparkApplicationSizingResources contains translated Spark resources for each role.
+type SparkApplicationSizingResources struct {
+	// Driver contains the translated driver resources.
+	// +optional
+	Driver *SparkPodSizingResources `json:"driver,omitempty"`
+	// Executor contains the translated executor resources.
+	// +optional
+	Executor *SparkPodSizingResources `json:"executor,omitempty"`
+}
+
+// SparkPodSizingResources contains the Spark heap, overhead, and CPU request.
+type SparkPodSizingResources struct {
+	// Memory is the Spark heap size.
+	// +optional
+	Memory string `json:"memory,omitempty"`
+	// MemoryOverhead is Spark's non-heap memory allocation.
+	// +optional
+	MemoryOverhead string `json:"memoryOverhead,omitempty"`
+	// CoreRequest is the Kubernetes CPU request.
+	// +optional
+	CoreRequest *string `json:"coreRequest,omitempty"`
 }
 
 // SparkApplicationStatus defines the observed state of SparkApplication
@@ -193,6 +272,9 @@ type SparkApplicationStatus struct {
 	// SubmissionAttempts is the total number of attempts to submit an application to run.
 	// Incremented upon each attempted submission of the application and reset upon invalidation and rerun.
 	SubmissionAttempts int32 `json:"submissionAttempts,omitempty"`
+	// Sizing reports translated recommendations when sizing is in Recommend mode.
+	// +optional
+	Sizing *SparkApplicationSizingStatus `json:"sizing,omitempty"`
 }
 
 // +kubebuilder:object:root=true

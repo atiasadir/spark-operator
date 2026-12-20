@@ -11192,6 +11192,54 @@ spec:
                   submission retries.
                 format: int64
                 type: integer
+              sizing:
+                description: |-
+                  Sizing contains an optional external recommendation for driver and executor resources.
+                  Recommend mode reports translated Spark resources in status and does not change the
+                  resources used to submit the application.
+                properties:
+                  mode:
+                    description: Mode controls whether sizing recommendations are
+                      applied.
+                    enum:
+                    - Recommend
+                    type: string
+                  recommendation:
+                    description: Recommendation contains the target pod resources
+                      from an external recommender.
+                    properties:
+                      driver:
+                        description: Driver contains the driver pod recommendation.
+                        properties:
+                          coreRequest:
+                            description: CoreRequest is the target Kubernetes CPU
+                              request.
+                            type: string
+                          podMemory:
+                            description: PodMemory is the target total pod memory,
+                              including Spark memory overhead.
+                            type: string
+                        type: object
+                      executor:
+                        description: Executor contains the executor pod recommendation.
+                        properties:
+                          coreRequest:
+                            description: CoreRequest is the target Kubernetes CPU
+                              request.
+                            type: string
+                          podMemory:
+                            description: PodMemory is the target total pod memory,
+                              including Spark memory overhead.
+                            type: string
+                        type: object
+                    type: object
+                  signature:
+                    description: Signature identifies the logical application across
+                      runs.
+                    type: string
+                required:
+                - mode
+                type: object
               sparkConf:
                 additionalProperties:
                   type: string
@@ -13385,6 +13433,53 @@ spec:
                 format: date-time
                 nullable: true
                 type: string
+              sizing:
+                description: Sizing reports translated recommendations when sizing
+                  is in Recommend mode.
+                properties:
+                  mode:
+                    description: Mode is the sizing mode used to produce this status.
+                    type: string
+                  recommended:
+                    description: Recommended contains the translated Spark resources
+                      for each role.
+                    properties:
+                      driver:
+                        description: Driver contains the translated driver resources.
+                        properties:
+                          coreRequest:
+                            description: CoreRequest is the Kubernetes CPU request.
+                            type: string
+                          memory:
+                            description: Memory is the Spark heap size.
+                            type: string
+                          memoryOverhead:
+                            description: MemoryOverhead is Spark's non-heap memory
+                              allocation.
+                            type: string
+                        type: object
+                      executor:
+                        description: Executor contains the translated executor resources.
+                        properties:
+                          coreRequest:
+                            description: CoreRequest is the Kubernetes CPU request.
+                            type: string
+                          memory:
+                            description: Memory is the Spark heap size.
+                            type: string
+                          memoryOverhead:
+                            description: MemoryOverhead is Spark's non-heap memory
+                              allocation.
+                            type: string
+                        type: object
+                    type: object
+                  signature:
+                    description: Signature identifies the logical application across
+                      runs.
+                    type: string
+                required:
+                - mode
+                type: object
               sparkApplicationId:
                 description: SparkApplicationID is set by the spark-distribution(via
                   spark.app.id config) on the driver and executor pods

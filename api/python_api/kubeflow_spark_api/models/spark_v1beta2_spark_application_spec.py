@@ -42,6 +42,7 @@ from kubeflow_spark_api.models.spark_v1beta2_dynamic_allocation import SparkV1be
 from kubeflow_spark_api.models.spark_v1beta2_executor_spec import SparkV1beta2ExecutorSpec
 from kubeflow_spark_api.models.spark_v1beta2_monitoring_spec import SparkV1beta2MonitoringSpec
 from kubeflow_spark_api.models.spark_v1beta2_restart_policy import SparkV1beta2RestartPolicy
+from kubeflow_spark_api.models.spark_v1beta2_spark_application_sizing_spec import SparkV1beta2SparkApplicationSizingSpec
 from kubeflow_spark_api.models.spark_v1beta2_spark_ui_configuration import SparkV1beta2SparkUIConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
@@ -76,6 +77,7 @@ class SparkV1beta2SparkApplicationSpec(BaseModel):
     python_version: Optional[StrictStr] = Field(default=None, description="This sets the major Python version of the docker image used to run the driver and executor containers. Can either be 2 or 3, default 2.", alias="pythonVersion")
     restart_policy: Optional[SparkV1beta2RestartPolicy] = Field(default=None, description="RestartPolicy defines the policy on if and in which conditions the controller should restart an application.", alias="restartPolicy")
     retry_interval: Optional[StrictInt] = Field(default=None, description="RetryInterval is the unit of intervals in seconds between submission retries.", alias="retryInterval")
+    sizing: Optional[SparkV1beta2SparkApplicationSizingSpec] = Field(default=None, description="Sizing contains an optional external recommendation for driver and executor resources. Recommend mode reports translated Spark resources in status and does not change the resources used to submit the application.")
     spark_conf: Optional[Dict[str, StrictStr]] = Field(default=None, description="SparkConf carries user-specified Spark configuration properties as they would use the  \"--conf\" option in spark-submit.", alias="sparkConf")
     spark_config_map: Optional[StrictStr] = Field(default=None, description="SparkConfigMap carries the name of the ConfigMap containing Spark configuration files such as log4j.properties. The controller will add environment variable SPARK_CONF_DIR to the path where the ConfigMap is mounted to.", alias="sparkConfigMap")
     spark_ui_options: Optional[SparkV1beta2SparkUIConfiguration] = Field(default=None, description="SparkUIOptions allows configuring the Service and the Ingress to expose the sparkUI", alias="sparkUIOptions")
@@ -84,7 +86,7 @@ class SparkV1beta2SparkApplicationSpec(BaseModel):
     time_to_live_seconds: Optional[StrictInt] = Field(default=None, description="TimeToLiveSeconds defines the Time-To-Live (TTL) duration in seconds for this SparkApplication after its termination. The SparkApplication object will be garbage collected if the current time is more than the TimeToLiveSeconds since its termination.", alias="timeToLiveSeconds")
     type: StrictStr = Field(description="Type tells the type of the Spark application.")
     volumes: Optional[List[IoK8sApiCoreV1Volume]] = Field(default=None, description="Volumes is the list of Kubernetes volumes that can be mounted by the driver and/or executors.")
-    __properties: ClassVar[List[str]] = ["arguments", "batchScheduler", "batchSchedulerOptions", "deps", "driver", "driverIngressOptions", "driverPodDisruptionBudget", "dynamicAllocation", "executor", "failureRetries", "hadoopConf", "hadoopConfigMap", "image", "imagePullPolicy", "imagePullSecrets", "mainApplicationFile", "mainClass", "managedBy", "memoryOverheadFactor", "mode", "monitoring", "nodeSelector", "proxyUser", "pythonVersion", "restartPolicy", "retryInterval", "sparkConf", "sparkConfigMap", "sparkUIOptions", "sparkVersion", "suspend", "timeToLiveSeconds", "type", "volumes"]
+    __properties: ClassVar[List[str]] = ["arguments", "batchScheduler", "batchSchedulerOptions", "deps", "driver", "driverIngressOptions", "driverPodDisruptionBudget", "dynamicAllocation", "executor", "failureRetries", "hadoopConf", "hadoopConfigMap", "image", "imagePullPolicy", "imagePullSecrets", "mainApplicationFile", "mainClass", "managedBy", "memoryOverheadFactor", "mode", "monitoring", "nodeSelector", "proxyUser", "pythonVersion", "restartPolicy", "retryInterval", "sizing", "sparkConf", "sparkConfigMap", "sparkUIOptions", "sparkVersion", "suspend", "timeToLiveSeconds", "type", "volumes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -153,6 +155,9 @@ class SparkV1beta2SparkApplicationSpec(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of restart_policy
         if self.restart_policy:
             _dict['restartPolicy'] = self.restart_policy.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sizing
+        if self.sizing:
+            _dict['sizing'] = self.sizing.to_dict()
         # override the default output from pydantic by calling `to_dict()` of spark_ui_options
         if self.spark_ui_options:
             _dict['sparkUIOptions'] = self.spark_ui_options.to_dict()
@@ -201,6 +206,7 @@ class SparkV1beta2SparkApplicationSpec(BaseModel):
             "pythonVersion": obj.get("pythonVersion"),
             "restartPolicy": SparkV1beta2RestartPolicy.from_dict(obj["restartPolicy"]) if obj.get("restartPolicy") is not None else None,
             "retryInterval": obj.get("retryInterval"),
+            "sizing": SparkV1beta2SparkApplicationSizingSpec.from_dict(obj["sizing"]) if obj.get("sizing") is not None else None,
             "sparkConf": obj.get("sparkConf"),
             "sparkConfigMap": obj.get("sparkConfigMap"),
             "sparkUIOptions": SparkV1beta2SparkUIConfiguration.from_dict(obj["sparkUIOptions"]) if obj.get("sparkUIOptions") is not None else None,

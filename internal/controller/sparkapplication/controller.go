@@ -360,6 +360,14 @@ func (r *Reconciler) reconcileNewSparkApplication(ctx context.Context, req ctrl.
 			}
 			app := old.DeepCopy()
 
+			sizingStatus, err := sizingStatusFor(app)
+			if err != nil {
+				return err
+			}
+			if sizingStatus != nil {
+				app.Status.Sizing = sizingStatus
+			}
+
 			r.submitSparkApplication(ctx, app)
 			if err := r.updateSparkApplicationStatus(ctx, old, app); err != nil {
 				return err

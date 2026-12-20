@@ -1687,6 +1687,22 @@ created when this field is true AND the operator was started with
 field has no effect when the operator-level gate is off.</p>
 </td>
 </tr>
+<tr>
+<td>
+<code>sizing</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingSpec">
+SparkApplicationSizingSpec
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Sizing contains an optional external recommendation for driver and executor resources.
+Recommend mode reports translated Spark resources in status and does not change the
+resources used to submit the application.</p>
+</td>
+</tr>
 </table>
 </td>
 </tr>
@@ -3364,6 +3380,230 @@ environment variable HADOOP_TOKEN_FILE_LOCATION.</p>
 </td>
 </tr></tbody>
 </table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSizingMode">SparkApplicationSizingMode
+(<code>string</code> alias)</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingSpec">SparkApplicationSizingSpec</a>, <a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingStatus">SparkApplicationSizingStatus</a>)
+</p>
+<div>
+<p>SparkApplicationSizingMode defines how sizing recommendations are handled.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr><td><p>&#34;Recommend&#34;</p></td>
+<td><p>SparkApplicationSizingModeRecommend reports translated settings in status only.</p>
+</td>
+</tr></tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSizingRecommendation">SparkApplicationSizingRecommendation
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingSpec">SparkApplicationSizingSpec</a>)
+</p>
+<div>
+<p>SparkApplicationSizingRecommendation contains target pod resources for each Spark role.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>driver</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkPodSizingRecommendation">
+SparkPodSizingRecommendation
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Driver contains the driver pod recommendation.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>executor</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkPodSizingRecommendation">
+SparkPodSizingRecommendation
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Executor contains the executor pod recommendation.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSizingResources">SparkApplicationSizingResources
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingStatus">SparkApplicationSizingStatus</a>)
+</p>
+<div>
+<p>SparkApplicationSizingResources contains translated Spark resources for each role.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>driver</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkPodSizingResources">
+SparkPodSizingResources
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Driver contains the translated driver resources.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>executor</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkPodSizingResources">
+SparkPodSizingResources
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Executor contains the translated executor resources.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSizingSpec">SparkApplicationSizingSpec
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSpec">SparkApplicationSpec</a>)
+</p>
+<div>
+<p>SparkApplicationSizingSpec contains a sizing recommendation supplied by an external recommender.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>mode</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingMode">
+SparkApplicationSizingMode
+</a>
+</em>
+</td>
+<td>
+<p>Mode controls whether sizing recommendations are applied.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>signature</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Signature identifies the logical application across runs.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>recommendation</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingRecommendation">
+SparkApplicationSizingRecommendation
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Recommendation contains the target pod resources from an external recommender.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSizingStatus">SparkApplicationSizingStatus
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationStatus">SparkApplicationStatus</a>)
+</p>
+<div>
+<p>SparkApplicationSizingStatus reports translated Spark settings without applying them.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>mode</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingMode">
+SparkApplicationSizingMode
+</a>
+</em>
+</td>
+<td>
+<p>Mode is the sizing mode used to produce this status.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>signature</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<p>Signature identifies the logical application across runs.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>recommended</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingResources">
+SparkApplicationSizingResources
+</a>
+</em>
+</td>
+<td>
+<p>Recommended contains the translated Spark resources for each role.</p>
+</td>
+</tr>
+</tbody>
+</table>
 <h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationSpec">SparkApplicationSpec
 </h3>
 <p>
@@ -3837,6 +4077,22 @@ created when this field is true AND the operator was started with
 field has no effect when the operator-level gate is off.</p>
 </td>
 </tr>
+<tr>
+<td>
+<code>sizing</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingSpec">
+SparkApplicationSizingSpec
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Sizing contains an optional external recommendation for driver and executor resources.
+Recommend mode reports translated Spark resources in status and does not change the
+resources used to submit the application.</p>
+</td>
+</tr>
 </tbody>
 </table>
 <h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationStatus">SparkApplicationStatus
@@ -3966,6 +4222,20 @@ int32
 Incremented upon each attempted submission of the application and reset upon invalidation and rerun.</p>
 </td>
 </tr>
+<tr>
+<td>
+<code>sizing</code><br/>
+<em>
+<a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingStatus">
+SparkApplicationSizingStatus
+</a>
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Sizing reports translated recommendations when sizing is in Recommend mode.</p>
+</td>
+</tr>
 </tbody>
 </table>
 <h3 id="sparkoperator.k8s.io/v1beta2.SparkApplicationType">SparkApplicationType
@@ -3992,6 +4262,102 @@ Incremented upon each attempted submission of the application and reset upon inv
 </tr><tr><td><p>&#34;Scala&#34;</p></td>
 <td></td>
 </tr></tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkPodSizingRecommendation">SparkPodSizingRecommendation
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingRecommendation">SparkApplicationSizingRecommendation</a>)
+</p>
+<div>
+<p>SparkPodSizingRecommendation contains the recommended total pod memory and CPU request.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>podMemory</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>PodMemory is the target total pod memory, including Spark memory overhead.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>coreRequest</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>CoreRequest is the target Kubernetes CPU request.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sparkoperator.k8s.io/v1beta2.SparkPodSizingResources">SparkPodSizingResources
+</h3>
+<p>
+(<em>Appears on:</em><a href="#sparkoperator.k8s.io/v1beta2.SparkApplicationSizingResources">SparkApplicationSizingResources</a>)
+</p>
+<div>
+<p>SparkPodSizingResources contains the Spark heap, overhead, and CPU request.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<code>memory</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>Memory is the Spark heap size.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>memoryOverhead</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>MemoryOverhead is Spark&rsquo;s non-heap memory allocation.</p>
+</td>
+</tr>
+<tr>
+<td>
+<code>coreRequest</code><br/>
+<em>
+string
+</em>
+</td>
+<td>
+<em>(Optional)</em>
+<p>CoreRequest is the Kubernetes CPU request.</p>
+</td>
+</tr>
+</tbody>
 </table>
 <h3 id="sparkoperator.k8s.io/v1beta2.SparkPodSpec">SparkPodSpec
 </h3>

@@ -13840,6 +13840,102 @@
           }
         }
       },
+      "spark.v1beta2.SparkApplicationSizingRecommendation": {
+        "description": "SparkApplicationSizingRecommendation contains target pod resources for each Spark role.",
+        "type": "object",
+        "properties": {
+          "driver": {
+            "description": "Driver contains the driver pod recommendation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkPodSizingRecommendation"
+              }
+            ]
+          },
+          "executor": {
+            "description": "Executor contains the executor pod recommendation.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkPodSizingRecommendation"
+              }
+            ]
+          }
+        }
+      },
+      "spark.v1beta2.SparkApplicationSizingResources": {
+        "description": "SparkApplicationSizingResources contains translated Spark resources for each role.",
+        "type": "object",
+        "properties": {
+          "driver": {
+            "description": "Driver contains the translated driver resources.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkPodSizingResources"
+              }
+            ]
+          },
+          "executor": {
+            "description": "Executor contains the translated executor resources.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkPodSizingResources"
+              }
+            ]
+          }
+        }
+      },
+      "spark.v1beta2.SparkApplicationSizingSpec": {
+        "description": "SparkApplicationSizingSpec contains a sizing recommendation supplied by an external recommender.",
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "description": "Mode controls whether sizing recommendations are applied.",
+            "type": "string",
+            "default": ""
+          },
+          "recommendation": {
+            "description": "Recommendation contains the target pod resources from an external recommender.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkApplicationSizingRecommendation"
+              }
+            ]
+          },
+          "signature": {
+            "description": "Signature identifies the logical application across runs.",
+            "type": "string"
+          }
+        }
+      },
+      "spark.v1beta2.SparkApplicationSizingStatus": {
+        "description": "SparkApplicationSizingStatus reports translated Spark settings without applying them.",
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "description": "Mode is the sizing mode used to produce this status.",
+            "type": "string",
+            "default": ""
+          },
+          "recommended": {
+            "description": "Recommended contains the translated Spark resources for each role.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkApplicationSizingResources"
+              }
+            ]
+          },
+          "signature": {
+            "description": "Signature identifies the logical application across runs.",
+            "type": "string"
+          }
+        }
+      },
       "spark.v1beta2.SparkApplicationSpec": {
         "description": "SparkApplicationSpec defines the desired state of SparkApplication It carries every pieces of information a spark-submit command takes and recognizes.",
         "type": "object",
@@ -14004,6 +14100,14 @@
             "type": "integer",
             "format": "int64"
           },
+          "sizing": {
+            "description": "Sizing contains an optional external recommendation for driver and executor resources. Recommend mode reports translated Spark resources in status and does not change the resources used to submit the application.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkApplicationSizingSpec"
+              }
+            ]
+          },
           "sparkConf": {
             "description": "SparkConf carries user-specified Spark configuration properties as they would use the  \"--conf\" option in spark-submit.",
             "type": "object",
@@ -14096,6 +14200,14 @@
               }
             ]
           },
+          "sizing": {
+            "description": "Sizing reports translated recommendations when sizing is in Recommend mode.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/spark.v1beta2.SparkApplicationSizingStatus"
+              }
+            ]
+          },
           "sparkApplicationId": {
             "description": "SparkApplicationID is set by the spark-distribution(via spark.app.id config) on the driver and executor pods",
             "type": "string"
@@ -14116,6 +14228,38 @@
                 "$ref": "#/components/schemas/io.k8s.apimachinery.pkg.apis.meta.v1.Time"
               }
             ]
+          }
+        }
+      },
+      "spark.v1beta2.SparkPodSizingRecommendation": {
+        "description": "SparkPodSizingRecommendation contains the recommended total pod memory and CPU request.",
+        "type": "object",
+        "properties": {
+          "coreRequest": {
+            "description": "CoreRequest is the target Kubernetes CPU request.",
+            "type": "string"
+          },
+          "podMemory": {
+            "description": "PodMemory is the target total pod memory, including Spark memory overhead.",
+            "type": "string"
+          }
+        }
+      },
+      "spark.v1beta2.SparkPodSizingResources": {
+        "description": "SparkPodSizingResources contains the Spark heap, overhead, and CPU request.",
+        "type": "object",
+        "properties": {
+          "coreRequest": {
+            "description": "CoreRequest is the Kubernetes CPU request.",
+            "type": "string"
+          },
+          "memory": {
+            "description": "Memory is the Spark heap size.",
+            "type": "string"
+          },
+          "memoryOverhead": {
+            "description": "MemoryOverhead is Spark's non-heap memory allocation.",
+            "type": "string"
           }
         }
       },
